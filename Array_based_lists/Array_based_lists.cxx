@@ -2,58 +2,81 @@
 using namespace std;
 class Arraylist
 {
-  private:
-  int maxsize, length, *list;
+    private:
+    int maxsize,
+    length,
+    *list;
 
-                       public : Arraylist(int = 100);
-};
-//create parameters constructor 
-Arraylist(int s = 100)
-{
-    s > 0 ? maxsize = s : maxsize = 100;
-    // create Dynamic Array
-    *list = new int[maxsize];
-}
-//create copy constructor 
-Arraylist(Arraylist &other)
-{
- this->maxsize=other.maxsize;
- this->length=other.length;
- list= new int[othe.maxsize];
- for(int i=0;i<length;i++)
- {list[i]=other.list[i];} 
-}
-//create detractor
-~Arraylist ()
-{
- 
- delete []list ;
- 
+    public:
+    // Arraylist(int = 100);
+    // create parameters constructor
+    Arraylist(int s = 100) {
+        s > 0 ? maxsize = s: maxsize = 100;
+        // create Dynamic Array
+        list = new int[maxsize];
+    }
+    // create copy constructor
+    Arraylist(Arraylist &other) {
+        this->maxsize = other.maxsize;
+        this->length = other.length;
+        list = new int[other.maxsize];
+        for (int i = 0; i < length; i++) {
+            list[i] = other.list[i];
+        }
+    }
+    // create detractor
+    ~Arraylist() {
+        delete[] list;
+    }
+
+    // create function  for checking
+    bool isEmpty() {
+        return length == 0;
+    }
+    bool isFull() {
+        return length == maxsize;
+    }
+    // create function that  has releationshep with size
+    int listsize() {
+        return length;
+    }
+    int listmaxsize() {
+        return maxsize;
+    }
+    //function for printing elements
+    void print();
+    //function is item at equal
+    bool isItematEqual (int loc, int item) const;
+
+}; // End class
+// create function for printing list elements
+void Arraylist :: print() {
+    for (int i = 0; i < length; i++) {
+        cout << list[i] << "\t";
+        cout << endl;
+    }
 }
 
-//create function  for checking 
-bool isEmpty()
-{return length==0;}
-bool isFull()
-{return length ==maxsize ;}
-//create function that  has releationshep with size 
-int  listsize()
-{return length; }
- int listmaxsize()
- {return maxsize; }
- 
-//create function for printing list elements 
-void print ()
+
+//function is item at equal
+bool Arraylist :: isItematEqual (int loc, int item) const
 {
- for (int i=0;i<length ;i++)
- {cout <<list[i]<<"\t";
- cout <<endl;
-}
-int  main()
-{
+    //Given  us index &  value  and  Require  compare this value with the value in index
+
+    if (loc > 0 && loc < length) {
+        return list[loc] == item;
+    }
+    else {
+        cout<<"IN valid llocation \n";
+        return false;
+    }
+} //End
+int main() {
     // create object
     // Arraylist object(50);//passing value for using to Dynamic array with this size that inputting by user
-    Arraylist object(50);
-
+    Arraylist list1(50),
+    list2;
+    list1.isItematEqual(2, 17);
+    cout<<boolalpha<<list1.isEmpty();
     return 0;
 }
