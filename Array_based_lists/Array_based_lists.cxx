@@ -48,6 +48,9 @@ class Arraylist
     //function is item at equal
     bool isItematEqual (int loc, int item) const;
 
+    //Create a function to insert at the end of the list
+
+    void insert_at_the_End(int);
 }; // End class
 // create function for printing list elements
 void Arraylist :: print() {
@@ -71,12 +74,33 @@ bool Arraylist :: isItematEqual (int loc, int item) const
         return false;
     }
 } //End
+
+void Arraylist :: insert_at_the_End(int item) {
+    //Function for insert new item at the End of list
+    //firest checking whether as free Memory and If the condition is met, the element is inserted and the counter is incremented.
+    if(!isFull()) {
+        list[length] = item;
+        length++;// increment counter
+    }
+    else
+    {
+        cout<<" can not insert to Full list \n";
+    }
+
+
+
+}//End
 int main() {
     // create object
     // Arraylist object(50);//passing value for using to Dynamic array with this size that inputting by user
     Arraylist list1(50),
     list2;
     list1.isItematEqual(2, 17);
-    cout<<boolalpha<<list1.isEmpty();
+    cout<<boolalpha<<list1.isEmpty()<<endl;
+    
+    //insert using  list1
+    list1.insert_at_the_End(10);
+    list1.print();
+    cout<<list1.listsize()<<endl;
     return 0;
 }
