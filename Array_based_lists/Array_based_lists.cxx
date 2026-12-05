@@ -60,9 +60,16 @@ class Arraylist
     void Insert_at_Specific_Index(int loc , int item);
     
     
+   //Create a function that replaces the value of an element at a specified position with a new value, while ensuring that the requested position is within the bounds of the list
+   void replace_of_value_at_specified_position(int loc,int value ); 
     
     
     
+    //create function For  Retrieved 
+  void Retreive_at(int loc , int &item); 
+   
+   
+   
 }; // End class
 
 
@@ -146,30 +153,145 @@ i-- لانه نريد أن نتحرك من الموقع الأكبر إلى ال
 }
  else {cout<<"list is full \n";}
     
-}
+}//End 
+ 
+ 
+ 
+ 
+ 
+ 
+// create Function for Replace Value at specified position 
 
-
-
-
-
-
-int main() {
-    // create object
-    // Arraylist object(50);//passing value for using to Dynamic array with this size that inputting by user
-    Arraylist list1(50),  list2;
-    cout<<boolalpha<<list1.isEmpty()<<endl;
-    list1.isItematEqual(2,'C' );
-   for(char i='A';i<'F';i++)
+void Arraylist::replace_of_value_at_specified_position(int loc,int value )
     {
-    //insert using  list1
-    list1.insert_at_the_End(i);}
+   /*
+    تقوم باستبدال قيمة عنصر موجود في موقع محدد بقيمة جديدة، بشرط التأكد من أن الموقع المطلوب ضمن نطاق القائمة*/	
+    if(!isEmpty())
+ 	{
+ 		
+if (loc >= 0 && loc <length)
+{
+
+            // Replace current item by  the new item
+           list[loc]=value;
+	
+}
+else
+{
+    cout << "Invalid location\n";
+}
+ 	}
+ 	 else
+ 	 {
+ 	 	cout<<" cannot Replace in an  Empty list \n";
+ 	 }
+ 		
+    	
+    	
+    }//End Replace Function 
+    	
+    	
+
+
+   void Arraylist ::Retreive_at(int loc , int &item)
+ {
+ 	/*
+تهدف هذه الدالة إلى استرجاع قيمة عنصر موجود في موقع (Index) معين يتم تحديده من قبل المستخدم.
+*/
+ 	if(!isEmpty())
+ 	/*
+ 	أول خطوة تقوم بها الدالة هي التأكد من أن الموقع المطلوب يقع ضمن نطاق القائمة (أي أن الموقع أكبر من أو يساوي صفر وأقل من عدد العناصر الحالي) لتجنب أخطاء الذاكرة
+ 	
+ 	*/
+ 	{
+ 		
+if (loc >= 0 && loc <length)
+{
+/*
+إذا كان الموقع صحيحاً، تقوم الدالة بالوصول مباشرة إلى ذلك الموقع في المصفوفة وإرجاع القيمة المخزنة فيه
+*/
+            // Replace current item by  the new item
+         item= list[loc];
+	
+}
+ else
+ {
+ cout << "Invalid location\n";
+ 	}
+ 	}
+ else
+ 	 {
+ 	 cout << "Cannot retrieve from an empty list\n";
+ 	 }
+ 	
+ 	
+ 		
+ 	
+ }//End
+
+/*
+void Arraylist::Retreive_at(int loc, int &item)
+{
+    if(!isEmpty())
+    {
+        if(loc >= 0 && loc < length)
+        {
+            item = list[loc];
+        }
+        else
+        {
+            cout << "Invalid location\n";
+        }
+    }
+    else
+    {
+        cout << "Cannot retrieve from an empty list\n";
+    }
+}
+*/
+
+ 
+ 	
+
+
+
+int main()
+{
+    Arraylist list1(50);
+
+    // Check empty list
+    cout << boolalpha << list1.isEmpty() << endl;
+
+    // Insert elements
+    for(char i = 'A'; i < 'F'; i++)
+    {
+        list1.insert_at_the_End(i);
+    }
+
+    cout << "Original list:\n";
     list1.print();
-    cout<<"\n\n\n";
-    cout<<list1.listsize()<<"\n\n\n"<<endl;
-    ////
-   list1.Insert_at_Specific_Index(2,6);
-   list1.print();
-    cout<<list1.listsize()<<endl;
-    ////
+
+    // Insert at specific index
+    list1.Insert_at_Specific_Index(2, 6);
+
+    cout << "After insertion:\n";
+    list1.print();
+
+    // Replace test
+    list1.replace_of_value_at_specified_position(2, 99);
+
+    cout << "After replacement:\n";
+    list1.print();
+
+    // Retrieve test
+    int x = 0;
+
+    list1.Retreive_at(2, x);
+
+    cout << "Retrieved item: " << x << endl;
+
+    // Check size
+    cout << "List size: " << list1.listsize() << endl;
+
     return 0;
 }
