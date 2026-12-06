@@ -56,6 +56,9 @@ public:
   // craet  Function for  clear list
   void Clear_list();
 
+  // creat Function for applied Sequential seearch
+  int sequential_search(int item);
+
 }; // End class
 
 // create function for pr(inting list elements
@@ -67,10 +70,10 @@ void Arraylist ::print() {
     cout << "\n\n\n";
   }
 
-else {
-  cout << "List is Empty \n";
-}
+  else {
+    cout << "List is Empty \n";
   }
+}
 
 // function is item at equal
 bool Arraylist ::isItematEqual(int loc, int item) const {
@@ -207,6 +210,23 @@ void Arraylist::Clear_list() {
   length = 0;
 } // End clear Function
 
+int Arraylist::sequential_search(int item) {
+  if (!isEmpty()) {
+    for (int loc = 0; loc < length; loc++) {
+      if (list[loc] == item) {
+        cout<<"Item is found at loction: "<<loc<<"\n";
+        return loc;
+      }
+    }
+
+    cout << "Item not found\n";
+    return -1;
+  } else {
+    cout << "Empty list\n";
+    return -1;
+  }
+}
+
 /*
 void Arraylist::Retreive_at(int loc, int &item)
 {
@@ -264,8 +284,12 @@ int main() {
   // Check size
   cout << "List size: " << list1.listsize() << endl;
   // Clear teast
-  list1.Clear_list();
-  list1.print();
-  cout << "List length: " << list1.listsize() << endl;
+  //  list1.Clear_list();
+  //  list1.print();
+  //  cout << "List length: " << list1.listsize() << endl;
+
+  // Sequential Search teast
+  cout << "Sequential seearch Teast \n";
+  list1.sequential_search(99);
   return 0;
 }
