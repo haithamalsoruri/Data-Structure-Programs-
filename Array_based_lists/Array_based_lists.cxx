@@ -62,6 +62,13 @@ public:
 
   //creat function for Insert with No Duplicates
   void Insert_with_No_Duplicates (int item);
+
+
+  //Create a function that performs deletion operations
+  void Remov(int item);
+
+  //Create function For delete item using index
+  void RemovAt(int item);
 }; // End class
 
 // create function for pr(inting list elements
@@ -269,6 +276,66 @@ sequensiteal search
       }
 
   }//End Insert_with_No_Duplicates
+ void  Arraylist :: Remov(int item)
+{
+/*
+الدالة تعتمد على البحث عن العنصر أولاً
+ثم القيام بعملية الإزالة وتحديث موقع العناصر التالية في المصفوفة
+لضمان عدم وجود فراغات.
+//
+
+قبل الحذف، يجب أولاً معرفة مكان وجود العنصر من خلال 
+sequential_searchستخدام دالة البحث 
+حيث يمرر لدالة البحث العنصر المراد حذفه وبنائا على القيمه التي ترجعها دالة البحث يتم التنفيذ 
+اما ان العنصر غير موجود وبالتالي يتم طباعة رسالة تفيد بذالك او ان العنصر يكون موجود وبالتالي يتم ارجاع 
+موقع هذا العنصر للوصول اليه وحذفه 
+*/
+//متغير يتم من خلاله تخزين القيمه التي سوف ترجععا دالة البحث 
+  int loc =sequential_search(item);
+  if (loc ==-1)
+    {
+      cout<<" the item to be deleted is not in the list \n";
+    }
+  else {//يتم حذفه عبر استدعاء دالة
+    //removAt()
+    RemovAt(loc);
+    }
+
+
+  
+  }//End Remov Function
+
+  void Arraylist::RemovAt(int loc){
+    /*
+    تتحقق الدالة مما إذا كان الموقع المطلوب حذفه يقع ضمن نطاق القائمة الحالي 
+    location < 0 || location >= length`
+    إذا كان الموقع خارج النطاق، تظهر رساله 
+    "Out of range"
+    */
+    if (loc < 0 || loc >=length)
+      {
+        cout<<"the location of the item to be removed is out of range  \n ";
+      }
+    else
+      {
+        /*
+        إذا كان الموقع صالحاً تقوم الدالة بعمل حلقة تكرارية تبدأ من الموقع المطلوب حذفه وتستمر حتى نهاية القائمة
+       خلال هذه الحلقة يتم نقل كل عنصر من موقعه الحالي إلى الموقع الذي يسبقه مباشرة 
+       list[i] = list[i + 1] 
+       مما يؤدي إلى سد الفراغ الذي تركه العنصر المحذوف.
+        */
+       for (int i=loc ; i<length-1;i++) 
+         {
+           list[i]=list[i+1];// shift 
+             length--;//بعد الانتهاء من إزاحة العناصر، يتم تقليل طول القائمة
+              //   بمقدار واحد لتعكس عملية الحذف بنجاح
+         }
+        }
+  
+
+    }//End RemovAt Function 
+
+
 /*
 void Arraylist::Retreive_at(int loc, int &item)
 {
@@ -340,6 +407,19 @@ int main() {
   list1.Insert_with_No_Duplicates(80);
 
   cout <<"After Insert_with_No_Duplicates:\n";
+  list1.print();
+
+
+  // Remove At teast 
+  cout<<"\n\n\n RemovAt teast\n";
+  list1.RemovAt( 3) ;
+  cout<<"After Remove at locatin 3\n";
+  list1.print();
+
+  //nRemove function teast
+  cout<<"\n\n\n Remove function teast\n";
+list1.Remov(68);
+  cout<<"After Remove item in locatin 4\n";
   list1.print();
   return 0;
 }
