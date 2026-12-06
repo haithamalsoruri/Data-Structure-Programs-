@@ -59,6 +59,9 @@ public:
   // creat Function for applied Sequential seearch
   int sequential_search(int item);
 
+
+  //creat function for Insert with No Duplicates
+  void Insert_with_No_Duplicates (int item);
 }; // End class
 
 // create function for pr(inting list elements
@@ -226,7 +229,46 @@ int Arraylist::sequential_search(int item) {
     return -1;
   }
 }
+//creat function for Insert with No Duplicates
+  void Arraylist:: Insert_with_No_Duplicates (int item)
+{
+/*
+قبل إضافة أي عنصر جديد إلى القائمة يتم  التأكد أولاً من أن العنصر غير موجود مسبقاً 
+في القائمة لتجنب التكرار وذلك من خلال استداعاء دالة البحث
+sequensiteal search
+ويمرر لها  العنصر المراد ادراجه لتقوم بالبحث عنه في القائمه
+*/
+  /*
+ البداية  من خلال  التحقق من أن القائمة ليست ممتلئة  
+ .
+    3.  في حال كانت القيمة غير موجودة، يتم تنفيذ الإضافة (سواء في نهاية المصفوفة أو في موقع محدد مع الإزاحة).
+  */
+  if(isFull())
+    {cout<<"The list is Full\n"; }
+  else // استدعاء دالة البحث للتأكد من أن القيمة المراد إضافتها غير موجودة
+    {
+      //sequential_search دالة البحث
+      //ترجع موقع العنصر اذا كان موجود وترجع -1 اذا لم يكون موجود 
+      int flag=sequential_search( item);
+      //flag تخزين ما سوف ترجعه دالة البحث في متغير 
+      //بهدف التحقق من ان العنصر غير موجود وبالتالي يتحقق الادراج بدون تكرار 
+      if(flag ==-1){
+        list[length++]=item;
+        //في حال كانت القيمة غير موجودة، 
+       //يتم تنفيذ الإضافة سواء في نهاية المصفوفة أو في موقع محدد مع الإزاحة.
+      }
+ 
+      else{
+        // في حال كانت القيمة موجودة بالفعل،
+      //  يتم طباعة رسالة للمستخدم تخبره بأن التكرار غير مسموح
+     cout<<"No duplicates are allowed\n";
+      } 
 
+        
+
+      }
+
+  }//End Insert_with_No_Duplicates
 /*
 void Arraylist::Retreive_at(int loc, int &item)
 {
@@ -291,5 +333,13 @@ int main() {
   // Sequential Search teast
   cout << "Sequential seearch Teast \n";
   list1.sequential_search(99);
+
+
+  // Insert_with_No_Duplicates teast
+  cout<<"\n\nInsert_with_No_Duplicates teast\n";
+  list1.Insert_with_No_Duplicates(80);
+
+  cout <<"After Insert_with_No_Duplicates:\n";
+  list1.print();
   return 0;
 }
