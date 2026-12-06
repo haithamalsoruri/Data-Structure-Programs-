@@ -58,13 +58,19 @@ public:
 
 }; // End class
 
-// create function for printing list elements
+// create function for pr(inting list elements
 void Arraylist ::print() {
-  for (int i = 0; i < length; i++) {
-    cout << list[i] << "\t";
+  if (!isEmpty()) {
+    for (int i = 0; i < length; i++) {
+      cout << list[i] << "\t";
+    }
+    cout << "\n\n\n";
   }
-  cout << "\n\n\n";
+
+else {
+  cout << "List is Empty \n";
 }
+  }
 
 // function is item at equal
 bool Arraylist ::isItematEqual(int loc, int item) const {
