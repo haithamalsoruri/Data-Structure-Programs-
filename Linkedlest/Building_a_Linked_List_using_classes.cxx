@@ -63,14 +63,24 @@ return true;
 
     }//End of insert_first function
 
-//creat function for print items of linked_list
+
+  //creat function for print items of linked_list
+  void print()
+{
+node *temp = head;
+while (temp != NULL)
+{
+cout << temp->data << endl;
+temp = temp->linking_pointer;
+}
+}//End print function  
 //  void print()
 // {
 //if (!isEmpty()(  {  }
 
 
 
- //   }//End print function
+ //   
 
 
 //
