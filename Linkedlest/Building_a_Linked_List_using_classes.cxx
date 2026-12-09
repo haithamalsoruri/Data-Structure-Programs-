@@ -1,4 +1,4 @@
-include<iostream>
+#include<iostream>
 using namespace std;
 // Create class node
 class node
@@ -16,20 +16,80 @@ private:
   node *head=NULL;
   public:
   //creat conestructor for initialaization 
-  linked_list(int item)
+ /* linked_list(int item)
   {
-node *new_node=new node;
-    new_node->data=item;
-    new_node->linking_pointer=NULL;
+//node *new_node=new node;
+  // new_node->data=item;
+  //  new_node->linking_pointer=NULL;
+
+    }*/
+  //creat function for cheac
+  bool isEmpty()
+  {
+if(head==NULL)
+  {
+    cout<<"The linked lis is Empty\n";
+return true;
+    }
+    else 
+  {
+    cout<<"The linked lis is Not Empty\n";
+    return false;
+    }
 
     }
 
-  }// END Of linked list class
+
+  //creat function for insert firest 
+  void insert_first(int item)
+  {
+    //creat new node and set the data part
+    node *new_node;
+ new_node->data=item;
+    if (isEmpty())
+      {
+ //   node *new_node;
+  //  new_node->data=item;
+    new_node->linking_pointer=NULL;
+    head =new_node;
+        }
+    else
+      {
+     //   node *new_node;
+     //   new_node->data=item;
+        new_node->linking_pointer=head;
+        head=new_node;
+      }
+
+    }//End of insert_first function
+
+//creat function for print items of linked_list
+//  void print()
+// {
+//if (!isEmpty()(  {  }
+
+
+
+ //   }//End print function
+
+
+//
+
+};// END Of linked list class
+
 int main()
 {
+  linked_list object1;int value;
+  for(int i=0;i<4;i++)
+    {
   cout<<"Enter value for storaed in linked lisst \n";
-  int value;
+  
   cin>>value;
-linked_list object(value);
+
+  
+      }
+  object1.insert_first(value);
+ // object1.print();
+  
 return 0;
   }
