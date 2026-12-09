@@ -77,13 +77,22 @@ temp = temp->linking_pointer;
 //  void print()
 // {
 //if (!isEmpty()(  {  }
+//creat function for get number of nodes
+int get_number_of_nodes()
+{
+int counter;
+node *temp=head;
+while(temp !=NULL)
+{
+counter++;
+temp=temp->linking_pointer;
+}
+cout<<"Number of nodes is : " << counter <<endl;
+return counter;
+}
 
 
-
- //   
-
-
-//
+ 
 
 };// END Of linked list class
 
