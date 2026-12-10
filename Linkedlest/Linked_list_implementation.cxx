@@ -40,16 +40,40 @@ public:
                                // عنوانها داخل المؤشر
     // Initialaization
     new_node->data = item;
-    new_node->linking_pointer = NULL;
+    new_node->linking_pointer = NULL;//
     //لأن العقدة الجديدة هي العقدة الوحيدة، ولا توجد بعدها عقدة أخرى تشير إليها
-    if (isEmpty()) {
+    if (isEmpty()) 
+        {
       head = tail = new_node;
-    } else {
+    }
+    else {    
       tail->linking_pointer = new_node;
       tail = new_node;
     }
     length++;
 
   } // End insert_last Function
+
+
+  //creat Function for insert firest 
+  void insert_frist(int item)
+  {
+node *new_node=new node;
+    new_node->data=item;
+    if(isEmpty())
+      {
+        head=tail=new_node;
+       new_node->linking_pointer=NULL;
+      
+        }
+    else {
+    new_node->linking_pointer=head;
+      head =new_node;
+    }
+
+      length++;
+
+
+    }
 
 }; // End class
