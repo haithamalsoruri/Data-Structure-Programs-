@@ -42,15 +42,24 @@ public:
     new_node->data = item;
     new_node->linking_pointer = NULL;//
     //لأن العقدة الجديدة هي العقدة الوحيدة، ولا توجد بعدها عقدة أخرى تشير إليها
-    if (isEmpty()) 
+    if (isEmpty()) //linked lest  شرط للتحقق مما اذا كانت ال
+      //فاضية ام لا 
         {
-      head = tail = new_node;
+      head = tail = new_node;// اذا فارغة فان كلا الموشران يشيران اليها 
     }
-    else {    
+    else { // lest اذا لم تكن فارغه فهذا يعني ان ال 
+      // node تحوي عناصر وبالتالي يتم اضافة ال
+      // في القائمه node الحاليه بعد اخر 
+      // وبالتاالي tail  يوشر عليها مؤشر الnodeاخر
+      //tail لكي نربط اخر عقدة بالعقدة الحاليه فانه نقوم بذلك من خلال مؤشر الـ
+      //tail pointer  حيث وطالما ان اخر عقدة يؤشر عليها ال
+      //Nullومؤشر هذه العقدة يكون يشير الى  
+      //  اذا يتم الربط من خلال جعل مؤشر اخر عقدة يشير الى العقدة الحاليه ولكي نظمن ان يكون 
+      //يشير دائما الى اخر عقده فانه بعد الربط نجعله يشير الى العقده الجديده tailمؤشر ال
       tail->linking_pointer = new_node;
       tail = new_node;
     }
-    length++;
+    length++;//نحدث العداد 
 
   } // End insert_last Function
 
@@ -60,20 +69,28 @@ public:
   {
 node *new_node=new node;
     new_node->data=item;
-    if(isEmpty())
+    if(isEmpty())// اذا فارغه فانه كلا المؤشران يشيران اليها 
+      // NULL وتكون هي الاولى وبالتالي مؤشرها يشير الى
       {
         head=tail=new_node;
        new_node->linking_pointer=NULL;
       
         }
-    else {
+    else {// اذا ليست فارغه فانه نجعل مؤشر البداية يشير اليها 
+      // يتم جعل  مؤشر البداية يشير اليها وذالك بعد ان نجعل مؤشر العقدة الحاليه يشير الى نفس 
+      //المكان الذي يشير اليه مؤشر البداية 
     new_node->linking_pointer=head;
       head =new_node;
     }
 
-      length++;
+      length++;//تحديث العداد
 
 
-    }
+    }//End first Function
 
 }; // End class
+int main ()
+{
+
+  return 0;
+  }
