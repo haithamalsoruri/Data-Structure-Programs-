@@ -88,9 +88,102 @@ node *new_node=new node;
 
     }//End first Function
 
+
+  //creat function for insert in a specific location 
+void insert_in_a_specific_location(int item,int loc)
+  {
+    node * new_node=new node;
+    new_node->data=item;
+    if(loc>=0 && loc<=length)//شرط للتحقق من ان الموقع المراد ان يتم الادراج فيه يقع ضمن النطاق 
+      //lengthاي ان لا يكون اقل من صفر واكبر من ال
+  {
+        if(loc==0) insert_frist( item);
+          // اذا كان الموقع المراد ان يتم الادراج عنده يساوي الصف 
+        //يتم استدعاء دالة الادراج في البداية 
+        //length مالم اذا لم  يكن الموقع المراد عنده يساوي الـ
+         //يتم استدعاء دالة الادراج في النهاية 
+      else if (loc==length)insert_last(item);
+      
+      
+    else 
+      { // ننشئ مؤشرر جديد
+        node * current =head;
+        int counter=1;// انشاء عداد يزداد كلما تحركنا عبر العقد وعندما يصل  الى 
+        //المكان الذي يسبق الموقع المكان المطلوب للاضافه ويتوقف المؤشر عند هذا الموقع 
+        while(counter != loc)
+          {
+            current=current->linking_pointer;
+            //مؤشر للوقوف على العقدة التي تسبق موقع الإضافة مباشر
+            counter++;//تحديث العداد طالما لم نصل الى موقع الادراج 
+          }
+        // ربط العقد
+        //ربط العقدة الجديدة  بالعقدة التالية التي تلي مكان الإضافة
+        //جعل رابط العقدة الجديدة يؤشر على العقدة التي تلي موقع الإضافة (العقدة التالية للعقدة الحالية)
+     new_node->linking_pointer=current->linking_pointer;
+    current->linking_pointer=new_node;// ربط العقدة السابقة بالعقدة الجديدة:  
+        //يتم تغيير رابط العقدة السابقة (التي يقف عليها المؤشر)
+        //ليصبح مؤشراً على العقدة الجديدة
+        //وبذلك تكتمل عملية الربط وتصبح العقدة جزءاً من القائمة 
+    length++;//تحديث متغير عدد العقد 
+
+        }
+  }
+else 
+ {
+      cout<<"Can not insertion at out of range \n";
+     }
+    
+    
+}//end function for  linsert in a specific location
+
+  // creat function for print items of linked_list
+  void print() {
+    node *temp = head;
+    while (temp != NULL) {
+      cout << temp->data<<"\t";
+      temp = temp->linking_pointer;
+    }
+    cout<<endl;
+  } // End print function
+  
 }; // End class
 int main ()
 {
+  linkedlist x;
+  int value;
+  cout<<"Teast  insert_first  function"<<endl;
+  for(int i=0;i<3;i++){
+  cout<<"Enter value to insert firest\n";
+  cin>>value;
+    x.insert_frist(value);
+    
+  
+}//end for lop
+  cout<<"\n\n\n After insert first\n\n\n";
+  x.print();
+  cout<<"\n\n\n";
 
+  
+cout<<"Teast  insert_last  function"<<endl;
+  for(int i=0;i<2;i++){
+  cout<<"Enter value to insert last \n";
+  cin>>value;
+    x.insert_last(value);
+    
+  
+}//end for lop
+  cout<<"\n\n\n After insert last\n\n\n";
+  x.print();
+  cout<<"\n\n\n";
+
+  cout<<"Get length : "  << x.listsize();
+  cout<<"\n\n\n Enter value to inserting at specific location \n";
+  int item;cin>>item;
+  cout<<"Enter the location \n";
+  int location;cin>>location;
+  x.insert_in_a_specific_location(item,location);
+cout<<"\n\n\n After insert at location :" <<location<<"\n\n\n";
+  x.print();
+  
   return 0;
   }
